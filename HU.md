@@ -7,7 +7,7 @@
 |------|------|
 |Nombre|Registro de Usuario|
 |Descripción|Como usuario nuevo (administrador o empleado), quiero registrarme en el sistema usando mi correo electrónico y contraseña, para poder acceder a la plataforma de gestión de tareas.|
-|Wireframe|*[Pendiente]*|
+|Wireframe|<img width="890" height="887" alt="image" src="https://github.com/user-attachments/assets/1961b855-7f27-4eb6-885a-ca9ab9ee9a9c" />|
 |Criterios de Aceptación|1. El campo de Correo Electrónico no puede estar vacío|
 ||2. El campo de Contraseña no puede estar vacío|
 ||3. El correo electrónico debe tener un formato válido|
