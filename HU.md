@@ -7,7 +7,7 @@
 |------|------|
 |Nombre|Registro de Usuario|
 |Descripción|Como usuario nuevo, quiero registrarme en el sistema seleccionando mi rol (administrador o empleado), para poder acceder a la plataforma según mis responsabilidades.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="896" height="803" alt="image" src="https://github.com/user-attachments/assets/1eade1aa-58ec-4145-ae63-ec36ad570e95" />|
 |Criterios de Aceptación|1. El campo de Correo Electrónico no puede estar vacío|
 ||2. El campo de Contraseña no puede estar vacío|
 ||3. El correo electrónico debe tener un formato válido|
@@ -24,7 +24,7 @@
 |------|------|
 |Nombre|Iniciar Sesión como Administrador|
 |Descripción|Como administrador, quiero iniciar sesión con mi correo y contraseña, para acceder al panel de administración y gestión de tareas.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="896" height="717" alt="image" src="https://github.com/user-attachments/assets/abb0f869-3db3-424d-9eab-7a4f7188963a" />|
 |Criterios de Aceptación|1. El campo de Correo Electrónico no puede estar vacío|
 ||2. El campo de Contraseña no puede estar vacío|
 ||3. El sistema debe validar que las credenciales sean correctas|
@@ -41,7 +41,7 @@
 |------|------|
 |Nombre|Iniciar Sesión como Empleado|
 |Descripción|Como empleado, quiero iniciar sesión con mi correo y contraseña, para acceder a mis tareas asignadas.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="891" height="718" alt="image" src="https://github.com/user-attachments/assets/9496ecf8-d4e5-497c-9cad-7f75dd189865" />|
 |Criterios de Aceptación|1. El campo de Correo Electrónico no puede estar vacío|
 ||2. El campo de Contraseña no puede estar vacío|
 ||3. El sistema debe validar que las credenciales sean correctas|
@@ -61,7 +61,7 @@
 |------|------|
 |Nombre|Crear Tarea|
 |Descripción|Como administrador, quiero crear nuevas tareas especificando título, descripción, prioridad y fecha de entrega, para posteriormente asignarlas a los empleados.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="901" height="804" alt="image" src="https://github.com/user-attachments/assets/d6b848c5-52a3-49a5-bfad-0a00e9161c74" />|
 |Criterios de Aceptación|1. Solo usuarios con rol Administrador pueden acceder a esta función|
 ||2. El campo Título no puede estar vacío|
 ||3. El campo Fecha de Entrega no puede estar vacío|
@@ -79,7 +79,7 @@
 |------|------|
 |Nombre|Asignar Tarea|
 |Descripción|Como administrador, quiero asignar tareas a empleados específicos, para distribuir el trabajo y responsabilidades del equipo.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="893" height="776" alt="image" src="https://github.com/user-attachments/assets/33f7bc1a-badf-4b0f-9982-ac2c9a1e952e" />|
 |Criterios de Aceptación|1. Solo usuarios con rol Administrador pueden asignar tareas|
 ||2. Debo poder ver la lista completa de empleados registrados|
 ||3. Debo poder seleccionar uno o varios empleados para asignar la misma tarea|
@@ -97,7 +97,7 @@
 |------|------|
 |Nombre|Reasignar Tarea|
 |Descripción|Como administrador, quiero reasignar una tarea de un empleado a otro, para redistribuir la carga laboral cuando sea necesario.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="898" height="855" alt="image" src="https://github.com/user-attachments/assets/765b0f5f-99a6-443b-b640-397bac4ae50e" />|
 |Criterios de Aceptación|1. Solo usuarios con rol Administrador pueden reasignar tareas|
 ||2. Debo poder ver el empleado actualmente asignado|
 ||3. Debo poder seleccionar un nuevo empleado de la lista disponible|
@@ -116,7 +116,7 @@
 |------|------|
 |Nombre|Modificar Fecha de Entrega|
 |Descripción|Como administrador, quiero modificar la fecha de entrega de una tarea, para ajustar los plazos según las necesidades del proyecto.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="898" height="777" alt="image" src="https://github.com/user-attachments/assets/a72e1e6d-6ffe-4952-93c0-87ad8949cbc2" />|
 |Criterios de Aceptación|1. Solo usuarios con rol Administrador pueden modificar fechas|
 ||2. La nueva fecha no puede estar vacía|
 ||3. La nueva fecha no puede ser anterior a la fecha actual|
@@ -137,7 +137,7 @@
 |------|------|
 |Nombre|Dashboard de Empleado|
 |Descripción|Como empleado, quiero ver todas mis tareas asignadas organizadas por estado y prioridad, para conocer mi carga de trabajo y priorizar mis actividades.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="908" height="916" alt="image" src="https://github.com/user-attachments/assets/5a786589-2a7f-4271-997f-f132aca1b641" />|
 |Criterios de Aceptación|1. Solo debo ver las tareas que fueron asignadas a mí por el administrador|
 ||2. Las tareas deben estar agrupadas por estado: Pendiente, En Progreso, Completada, Bloqueada|
 ||3. Debo poder ver un contador de tareas por cada estado|
@@ -156,7 +156,7 @@
 |------|------|
 |Nombre|Actualizar Estado de Tarea|
 |Descripción|Como empleado, quiero actualizar el estado de mis tareas asignadas, para reflejar el avance real de mi trabajo e informar al administrador.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="909" height="699" alt="image" src="https://github.com/user-attachments/assets/a598cc07-a9d8-4b45-8eb0-0f0656f81ac0" />|
 |Criterios de Aceptación|1. Solo puedo actualizar el estado de tareas asignadas a mí|
 ||2. Los estados disponibles son: Pendiente, En Progreso, Completada, Bloqueada|
 ||3. El cambio de estado debe registrarse con fecha, hora y usuario|
@@ -177,7 +177,7 @@
 |------|------|
 |Nombre|Comentar en Tareas como Administrador|
 |Descripción|Como administrador, quiero agregar comentarios en cualquier tarea del sistema, para dar indicaciones, feedback o solicitar información a los empleados.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="907" height="819" alt="image" src="https://github.com/user-attachments/assets/afa95e14-32f2-4803-bb14-76f3684ddbf2" />|
 |Criterios de Aceptación|1. Puedo comentar en cualquier tarea del sistema (asignadas o sin asignar)|
 ||2. El campo de comentario no puede estar vacío|
 ||3. Los comentarios deben mostrar mi nombre, rol "Administrador", fecha y hora|
@@ -194,7 +194,7 @@
 |------|------|
 |Nombre|Comentar en Tareas como Empleado|
 |Descripción|Como empleado, quiero agregar comentarios en mis tareas asignadas, para reportar avances, hacer consultas o informar sobre problemas.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="914" height="817" alt="image" src="https://github.com/user-attachments/assets/9bda30fa-629a-4504-9c7e-8d1b95e289df" />|
 |Criterios de Aceptación|1. Solo puedo comentar en tareas asignadas a mí|
 ||2. El campo de comentario no puede estar vacío|
 ||3. Los comentarios deben mostrar mi nombre, rol "Empleado", fecha y hora|
@@ -214,7 +214,7 @@
 |------|------|
 |Nombre|Recibir Notificaciones como Administrador|
 |Descripción|Como administrador, quiero recibir notificaciones sobre cambios en las tareas, para monitorear el progreso del equipo y reaccionar a problemas.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="906" height="836" alt="image" src="https://github.com/user-attachments/assets/46f8e646-6bda-48a9-a1d6-349a5c735046" />|
 |Criterios de Aceptación|1. Recibo notificación cuando un empleado cambie el estado de una tarea|
 ||2. Recibo notificación cuando una tarea sea marcada como "Bloqueada"|
 ||3. Recibo notificación cuando un empleado complete una tarea|
@@ -233,7 +233,7 @@
 |------|------|
 |Nombre|Recibir Notificaciones como Empleado|
 |Descripción|Como empleado, quiero recibir notificaciones sobre mis tareas asignadas, para estar informado de cambios y fechas importantes.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="904" height="847" alt="image" src="https://github.com/user-attachments/assets/c62a2d06-cf82-4ec9-a2fa-2d38cddf24cb" />|
 |Criterios de Aceptación|1. Recibo notificación cuando me asignen una nueva tarea|
 ||2. Recibo notificación cuando me reasignen una tarea|
 ||3. Recibo notificación 24 horas antes de que venza una tarea asignada a mí|
@@ -255,7 +255,7 @@
 |------|------|
 |Nombre|Generación de Reportes|
 |Descripción|Como administrador, quiero generar reportes de productividad individual y del equipo completo, para evaluar el desempeño y tomar decisiones informadas.|
-|Wireframe|*[Ver Wireframe]*|
+|Wireframe|<img width="805" height="868" alt="image" src="https://github.com/user-attachments/assets/83cec779-057c-4b4d-bd8e-f069ba2dfe5b" />|
 |Criterios de Aceptación|1. Solo usuarios con rol Administrador pueden generar reportes|
 ||2. Puedo seleccionar el tipo: Individual (por empleado) o General (todo el equipo)|
 ||3. Si selecciono Individual, debo elegir el empleado específico|
