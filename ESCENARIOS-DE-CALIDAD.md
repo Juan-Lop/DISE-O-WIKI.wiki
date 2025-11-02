@@ -1,17 +1,18 @@
-# Escenarios de Calidad
+# 4. Escenarios de Calidad
+
 
 ## EC01 - Tiempo de Respuesta en Operaciones Normales
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC01|
 |**Atributo de Calidad**|Rendimiento (RN01)|
-|**Escenario**|Un empleado accede al sistema para actualizar el estado de una tarea durante horario laboral normal|
-|**Estímulo**|El usuario hace clic en el botón "Actualizar Estado" de una tarea|
-|**Fuente del Estímulo**|Usuario autenticado en el sistema desde navegador web|
+|**Escenario**|Un empleado accede al sistema para actualizar el estado de una tarea asignada durante horario laboral normal|
+|**Estímulo**|El empleado hace clic en el botón "Actualizar Estado" y selecciona "En Progreso"|
+|**Fuente del Estímulo**|Usuario con rol Empleado autenticado en el sistema|
 |**Entorno**|Sistema con carga normal (30 usuarios concurrentes), red estable|
-|**Artefacto**|Módulo de gestión de tareas|
-|**Respuesta**|El sistema procesa la solicitud y actualiza el estado de la tarea en la base de datos|
-|**Medida de Respuesta**|• El cambio de estado se refleja en la interfaz en **menos de 3 segundos**<br>• La notificación se envía al usuario correspondiente<br>• No se presenta ningún error en la operación|
+|**Artefacto**|Módulo de gestión de tareas y base de datos|
+|**Respuesta**|El sistema procesa la solicitud, actualiza el estado en la base de datos y notifica al administrador|
+|**Medida de Respuesta**|• El cambio de estado se refleja en la interfaz del empleado en **menos de 3 segundos**<br>• La notificación se envía al administrador inmediatamente<br>• No se presenta ningún error en la operación<br>• El historial de cambios se registra correctamente|
 
 ---
 
@@ -20,133 +21,133 @@
 |--------|-----------|
 |**Identificador**|EC02|
 |**Atributo de Calidad**|Rendimiento (RN01)|
-|**Escenario**|Un empleado solicita generar un reporte de productividad mensual con 250 tareas registradas|
-|**Estímulo**|El usuario selecciona el período "Mensual" y hace clic en "Generar Reporte"|
-|**Fuente del Estímulo**|Usuario autenticado desde el módulo de reportes|
+|**Escenario**|Un administrador solicita generar un reporte de productividad general del equipo con datos de 250 tareas del mes actual|
+|**Estímulo**|El administrador selecciona "Reporte General", período "Mensual" y hace clic en "Generar Reporte"|
+|**Fuente del Estímulo**|Usuario con rol Administrador desde el módulo de reportes|
 |**Entorno**|Sistema con carga media (40 usuarios concurrentes), horario laboral|
-|**Artefacto**|Módulo de reportes y análisis|
-|**Respuesta**|El sistema consulta la base de datos, procesa los datos y genera el reporte visual|
-|**Medida de Respuesta**|• El reporte se genera y muestra en pantalla en **menos de 8 segundos**<br>• Los datos mostrados son precisos y actualizados<br>• Los gráficos se renderizan correctamente|
+|**Artefacto**|Módulo de reportes, base de datos y motor de análisis|
+|**Respuesta**|El sistema consulta la base de datos, procesa los datos de todos los empleados y genera el reporte visual con gráficos|
+|**Medida de Respuesta**|• El reporte se genera y muestra en pantalla en **menos de 8 segundos**<br>• Los datos mostrados son precisos y actualizados<br>• Los gráficos y ranking se renderizan correctamente<br>• Las opciones de exportación (PDF/Excel) están disponibles|
 
 ---
 
-## EC03 - Disponibilidad del Sistema
+## EC03 - Autenticación Diferenciada por Rol
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC03|
-|**Atributo de Calidad**|Disponibilidad (RN02)|
-|**Escenario**|El sistema está en funcionamiento durante un mes calendario completo|
-|**Estímulo**|Usuarios intentan acceder al sistema en diferentes momentos del día durante 30 días|
-|**Fuente del Estímulo**|Múltiples usuarios en horario de 8:00 AM a 10:00 PM|
-|**Entorno**|Operación normal del sistema, mantenimiento programado los domingos de 2:00 AM a 4:00 AM|
-|**Artefacto**|Infraestructura completa del sistema (servidor, base de datos, aplicación web)|
-|**Respuesta**|El sistema responde a las solicitudes de acceso y operaciones de los usuarios|
-|**Medida de Respuesta**|• El sistema está disponible **al menos el 95%** del tiempo durante el mes<br>• Las ventanas de mantenimiento no exceden las 4 horas mensuales<br>• Los usuarios reciben notificación con 24 horas de anticipación sobre mantenimientos programados|
+|**Atributo de Calidad**|Funcionalidad y Seguridad (RF02)|
+|**Escenario**|Un administrador y un empleado inician sesión en el sistema con credenciales válidas|
+|**Estímulo**|Ambos usuarios ingresan su correo y contraseña correctamente y hacen clic en "Iniciar Sesión"|
+|**Fuente del Estímulo**|Dos usuarios desde la página de login|
+|**Entorno**|Sistema en operación normal, navegador Chrome|
+|**Artefacto**|Módulo de autenticación y sistema de roles|
+|**Respuesta**|El sistema valida las credenciales, identifica el rol y redirige a cada usuario al dashboard correspondiente|
+|**Medida de Respuesta**|• El administrador es redirigido al **dashboard de administración** con opciones de gestión de tareas<br>• El empleado es redirigido al **dashboard de empleado** con sus tareas asignadas<br>• Cada usuario solo ve las funcionalidades de su rol<br>• El proceso de autenticación y redirección toma menos de 2 segundos|
 
 ---
 
-## EC04 - Seguridad de Contraseñas
+## EC04 - Disponibilidad del Sistema
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC04|
-|**Atributo de Calidad**|Seguridad (RN03)|
-|**Escenario**|Un nuevo usuario intenta registrarse en el sistema con diferentes contraseñas|
-|**Estímulo**|El usuario ingresa una contraseña en el formulario de registro|
-|**Fuente del Estímulo**|Usuario no autenticado en la página de registro|
-|**Entorno**|Conexión HTTPS, navegador web actualizado|
-|**Artefacto**|Módulo de autenticación y seguridad|
-|**Respuesta**|El sistema valida la fortaleza de la contraseña y la almacena de forma segura|
-|**Medida de Respuesta**|• El sistema **rechaza** contraseñas con menos de 6 caracteres mostrando mensaje claro<br>• Las contraseñas se almacenan **encriptadas** usando algoritmo bcrypt<br>• El sistema previene el registro con correos duplicados<br>• No se almacena la contraseña en texto plano en ningún momento|
+|**Atributo de Calidad**|Disponibilidad (RN02)|
+|**Escenario**|El sistema está en funcionamiento durante un mes calendario completo (30 días)|
+|**Estímulo**|Administradores y empleados intentan acceder al sistema en diferentes momentos del día|
+|**Fuente del Estímulo**|Múltiples usuarios durante horario de 8:00 AM a 10:00 PM|
+|**Entorno**|Operación normal del sistema, mantenimiento programado los domingos de 2:00 AM a 4:00 AM|
+|**Artefacto**|Infraestructura completa (servidor, base de datos, aplicación web)|
+|**Respuesta**|El sistema responde a las solicitudes de acceso y operaciones de los usuarios|
+|**Medida de Respuesta**|• El sistema está disponible **al menos el 95%** del tiempo durante el mes<br>• Las ventanas de mantenimiento no exceden 4 horas mensuales<br>• Los usuarios son notificados con 24 horas de anticipación sobre mantenimientos<br>• No hay interrupciones no planificadas mayores a 1 hora|
 
 ---
 
-## EC05 - Capacidad de Usuarios Concurrentes
+## EC05 - Seguridad de Contraseñas
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC05|
-|**Atributo de Calidad**|Rendimiento (RN04)|
-|**Escenario**|50 usuarios acceden simultáneamente al sistema durante una jornada laboral|
-|**Estímulo**|50 empleados inician sesión y realizan operaciones normales (crear tareas, actualizar estados, ver dashboard)|
-|**Fuente del Estímulo**|Múltiples usuarios desde diferentes ubicaciones y dispositivos|
-|**Entorno**|Horario laboral pico (9:00 AM - 11:00 AM), red estable|
-|**Artefacto**|Servidor de aplicaciones y base de datos|
-|**Respuesta**|El sistema procesa todas las solicitudes de los usuarios concurrentes|
-|**Medida de Respuesta**|• Todas las operaciones se completan en los tiempos esperados (< 3 segundos)<br>• **No hay degradación** notable del rendimiento<br>• No se presentan errores de conexión o timeout<br>• La tasa de error es menor al 1%|
+|**Atributo de Calidad**|Seguridad (RN03)|
+|**Escenario**|Nuevos usuarios (administrador y empleado) intentan registrarse con diferentes contraseñas|
+|**Estímulo**|Los usuarios ingresan contraseñas en el formulario de registro|
+|**Fuente del Estímulo**|Usuarios no autenticados en la página de registro|
+|**Entorno**|Conexión HTTPS, navegador web actualizado|
+|**Artefacto**|Módulo de autenticación, validación y almacenamiento seguro|
+|**Respuesta**|El sistema valida la fortaleza de las contraseñas y las almacena de forma segura|
+|**Medida de Respuesta**|• El sistema **rechaza** contraseñas con menos de 6 caracteres mostrando mensaje claro<br>• Las contraseñas se almacenan **encriptadas** usando bcrypt<br>• No se almacena la contraseña en texto plano en ningún momento<br>• La validación ocurre en tiempo real mientras el usuario escribe|
 
 ---
 
-## EC06 - Compatibilidad de Navegadores
+## EC06 - Seguridad de Control de Acceso por Roles
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC06|
-|**Atributo de Calidad**|Compatibilidad (RN05)|
-|**Escenario**|Usuarios acceden al sistema desde diferentes navegadores web|
-|**Estímulo**|Empleados intentan acceder y usar todas las funcionalidades principales del sistema|
-|**Fuente del Estímulo**|Usuarios con Chrome 120, Firefox 121, Edge 120|
-|**Entorno**|Diferentes sistemas operativos (Windows, macOS, Linux), navegadores actualizados|
-|**Artefacto**|Interfaz web del sistema (frontend)|
-|**Respuesta**|La aplicación se renderiza y funciona correctamente en todos los navegadores|
-|**Medida de Respuesta**|• Todas las funcionalidades **operan correctamente** en Chrome, Firefox y Edge<br>• La interfaz se visualiza sin distorsiones en los tres navegadores<br>• Los formularios, botones y elementos interactivos funcionan igual en todos<br>• No se presentan errores de JavaScript específicos de navegador|
+|**Atributo de Calidad**|Seguridad (RN04)|
+|**Escenario**|Un empleado intenta acceder directamente a funcionalidades exclusivas de administrador modificando la URL del navegador|
+|**Estímulo**|El empleado cambia manualmente la URL a "/admin/crear-tarea" o "/admin/reportes"|
+|**Fuente del Estímulo**|Usuario con rol Empleado autenticado intentando acceso no autorizado|
+|**Entorno**|Sistema en operación normal, usuario autenticado como Empleado|
+|**Artefacto**|Sistema de autorización y middleware de seguridad|
+|**Respuesta**|El sistema valida el rol del usuario en el servidor antes de procesar la petición|
+|**Medida de Respuesta**|• El sistema **rechaza** la petición y retorna error 403 (Forbidden)<br>• El empleado es redirigido a su dashboard con mensaje de acceso denegado<br>• El intento de acceso se registra en los logs de auditoría<br>• La validación ocurre en el **servidor**, no solo en el frontend<br>• No se expone información sensible en el mensaje de error|
 
 ---
 
-## EC07 - Diseño Responsivo
+## EC07 - Capacidad de Usuarios Concurrentes
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC07|
-|**Atributo de Calidad**|Usabilidad (RN06)|
-|**Escenario**|Usuarios acceden al sistema desde dispositivos móviles y tablets durante el trabajo remoto|
-|**Estímulo**|Empleados inician sesión y realizan operaciones desde smartphone (375px) y tablet (768px)|
-|**Fuente del Estímulo**|Usuarios en movimiento o trabajo remoto|
-|**Entorno**|Conexión móvil 4G/WiFi, dispositivos Android e iOS|
-|**Artefacto**|Interfaz web responsiva|
-|**Respuesta**|La aplicación se adapta al tamaño de pantalla del dispositivo|
-|**Medida de Respuesta**|• La interfaz se adapta correctamente a resoluciones desde **360px de ancho**<br>• Todos los elementos son accesibles y funcionales en móviles<br>• Los textos son legibles sin necesidad de zoom<br>• Los botones y campos de entrada tienen tamaño táctil apropiado (mínimo 44px)<br>• La navegación es intuitiva en dispositivos táctiles|
+|**Atributo de Calidad**|Rendimiento (RN05)|
+|**Escenario**|50 usuarios (10 administradores y 40 empleados) acceden simultáneamente al sistema durante una jornada laboral|
+|**Estímulo**|Los usuarios inician sesión y realizan operaciones normales: administradores crean y asignan tareas, empleados actualizan estados|
+|**Fuente del Estímulo**|Múltiples usuarios desde diferentes ubicaciones y dispositivos|
+|**Entorno**|Horario laboral pico (9:00 AM - 11:00 AM), red estable|
+|**Artefacto**|Servidor de aplicaciones, base de datos y balanceador de carga|
+|**Respuesta**|El sistema procesa todas las solicitudes de los usuarios concurrentes|
+|**Medida de Respuesta**|• Todas las operaciones se completan en los tiempos esperados (< 3 segundos)<br>• **No hay degradación** notable del rendimiento<br>• No se presentan errores de conexión o timeout<br>• La tasa de error es menor al 1%<br>• Los usuarios no experimentan retrasos perceptibles|
 
 ---
 
-## EC08 - Usabilidad del Sistema
+## EC08 - Compatibilidad de Navegadores
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC08|
-|**Atributo de Calidad**|Usabilidad (RN07)|
-|**Escenario**|Un nuevo empleado sin capacitación previa usa el sistema por primera vez|
-|**Estímulo**|El usuario intenta crear y asignar su primera tarea|
-|**Fuente del Estímulo**|Empleado nuevo recién registrado en el sistema|
-|**Entorno**|Primer acceso al sistema, sin tutorial previo|
-|**Artefacto**|Interfaz de usuario completa (dashboard, formularios, navegación)|
-|**Respuesta**|El usuario navega por el sistema e intenta completar la tarea objetivo|
-|**Medida de Respuesta**|• El usuario logra crear y asignar una tarea en **menos de 5 minutos**<br>• No requiere consultar documentación o ayuda externa<br>• La interfaz proporciona retroalimentación clara en cada paso<br>• Los mensajes de error son comprensibles y sugieren soluciones<br>• El usuario puede deshacer acciones si comete errores|
+|**Atributo de Calidad**|Compatibilidad (RN06)|
+|**Escenario**|Administradores y empleados acceden al sistema desde diferentes navegadores web|
+|**Estímulo**|Los usuarios intentan usar todas las funcionalidades principales en Chrome 120, Firefox 121 y Edge 120|
+|**Fuente del Estímulo**|Usuarios en diferentes sistemas operativos (Windows, macOS, Linux)|
+|**Entorno**|Navegadores actualizados, conexión estable a internet|
+|**Artefacto**|Interfaz web del sistema (frontend)|
+|**Respuesta**|La aplicación se renderiza y funciona correctamente en todos los navegadores probados|
+|**Medida de Respuesta**|• Todas las funcionalidades operan correctamente en Chrome, Firefox y Edge<br>• Los formularios de creación de tareas funcionan igual en todos<br>• Las notificaciones en tiempo real se muestran correctamente<br>• Los dashboards se visualizan sin distorsiones<br>• No se presentan errores de JavaScript específicos de navegador|
 
 ---
 
-## EC09 - Respaldo de Datos
+## EC09 - Diseño Responsivo
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC09|
-|**Atributo de Calidad**|Confiabilidad (RN08)|
-|**Escenario**|El sistema debe proteger la información ante posibles pérdidas de datos|
-|**Estímulo**|Pasan 7 días de operación normal del sistema con creación, modificación y eliminación de tareas|
-|**Fuente del Estímulo**|Sistema de respaldo automatizado|
-|**Entorno**|Operación normal, servidor funcionando 24/7|
-|**Artefacto**|Base de datos y sistema de respaldo|
-|**Respuesta**|El sistema realiza copias de seguridad de forma automática|
-|**Medida de Respuesta**|• Se genera un respaldo completo de la base de datos **al menos una vez por semana**<br>• Los respaldos se almacenan en ubicación diferente al servidor principal<br>• Se mantienen copias de los **últimos 7 días**<br>• Los respaldos pueden restaurarse exitosamente en menos de 30 minutos<br>• El proceso de respaldo no afecta el rendimiento del sistema|
+|**Atributo de Calidad**|Usabilidad (RN07)|
+|**Escenario**|Empleados acceden al sistema desde dispositivos móviles para actualizar el estado de sus tareas durante trabajo remoto|
+|**Estímulo**|Empleados inician sesión y actualizan estados de tareas desde smartphone (375px) y tablet (768px)|
+|**Fuente del Estímulo**|Empleados en movimiento o trabajo remoto|
+|**Entorno**|Conexión móvil 4G/WiFi, dispositivos Android e iOS|
+|**Artefacto**|Interfaz web responsiva del sistema|
+|**Respuesta**|La aplicación se adapta al tamaño de pantalla del dispositivo|
+|**Medida de Respuesta**|• La interfaz se adapta correctamente a resoluciones desde **360px de ancho**<br>• Todos los elementos (botones, campos) son accesibles y funcionales<br>• Los textos son legibles sin necesidad de zoom<br>• Los botones tienen tamaño táctil apropiado (mínimo 44px)<br>• El dashboard de tareas se reorganiza verticalmente en móviles<br>• La navegación es intuitiva en dispositivos táctiles|
 
 ---
 
-## EC10 - Escalabilidad Básica
+## EC10 - Usabilidad Diferenciada por Rol
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC10|
-|**Atributo de Calidad**|Escalabilidad (RN09)|
-|**Escenario**|El uso del sistema crece gradualmente durante 6 meses|
-|**Estímulo**|La cantidad de usuarios activos aumenta de 50 a 100 y las tareas registradas crecen de 500 a 5,000|
-|**Fuente del Estímulo**|Crecimiento natural de la organización y adopción del sistema|
-|**Entorno**|Infraestructura actual del sistema sin modificaciones de hardware|
-|**Artefacto**|Arquitectura completa del sistema (aplicación, base de datos, servidor)|
-|**Respuesta**|El sistema continúa operando con el incremento de datos y usuarios|
-|**Medida de Respuesta**|• El sistema soporta hasta **100 usuarios** sin cambios en la infraestructura<br>• Puede gestionar hasta **500 tareas** activas sin degradación<br>• Los tiempos de respuesta se mantienen dentro de lo aceptable (< 5 segundos)<br>• Las consultas a la base de datos se ejecutan eficientemente<br>• No se requieren optimizaciones urgentes durante el período de crecimiento|
+|**Atributo de Calidad**|Usabilidad (RN08)|
+|**Escenario**|Un nuevo administrador y un nuevo empleado usan el sistema por primera vez sin capacitación previa|
+|**Estímulo**|El administrador intenta crear y asignar una tarea; el empleado intenta actualizar el estado de una tarea asignada|
+|**Fuente del Estímulo**|Usuarios nuevos en su primer acceso al sistema|
+|**Entorno**|Primer uso del sistema, sin tutorial previo ni documentación|
+|**Artefacto**|Interfaz de usuario completa (dashboards, formularios, navegación)|
+|**Respuesta**|Los usuarios navegan por el sistema e intentan completar las tareas objetivo|
+|**Medida de Respuesta**|• El **administrador** logra crear y asignar una tarea en **menos de 3 minutos**<br>• El **empleado** logra actualizar el estado de una tarea en **menos de 1 minuto**<br>• No requieren consultar documentación o ayuda externa<br>• La interfaz proporciona retroalimentación clara en cada paso<br>• Los mensajes de error son comprensibles y sugieren soluciones|
 
 ---
 
@@ -154,28 +155,58 @@
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC11|
-|**Atributo de Calidad**|Rendimiento (RN01)|
-|**Escenario**|Un empleado asigna una tarea urgente a otro empleado que está conectado en el sistema|
-|**Estímulo**|Usuario A asigna una tarea de prioridad "Alta" a Usuario B|
-|**Fuente del Estímulo**|Usuario autenticado creando/asignando tarea|
+|**Atributo de Calidad**|Rendimiento (RN09)|
+|**Escenario**|Un administrador asigna una tarea urgente a un empleado que está conectado en el sistema; posteriormente, el empleado actualiza el estado a "Bloqueada"|
+|**Estímulo**|Administrador asigna tarea; Empleado cambia estado a Bloqueada con comentario|
+|**Fuente del Estímulo**|Usuarios autenticados realizando operaciones simultáneas|
 |**Entorno**|Ambos usuarios conectados simultáneamente, red estable|
-|**Artefacto**|Sistema de notificaciones en tiempo real|
-|**Respuesta**|El sistema envía notificación al Usuario B inmediatamente|
-|**Medida de Respuesta**|• El Usuario B recibe la notificación en **menos de 5 segundos**<br>• La notificación aparece sin necesidad de recargar la página<br>• El contador de notificaciones se actualiza automáticamente<br>• La notificación incluye información relevante (título de tarea, quien asignó, prioridad)|
+|**Artefacto**|Sistema de notificaciones en tiempo real (WebSockets o polling)|
+|**Respuesta**|El sistema envía notificaciones a los usuarios correspondientes inmediatamente|
+|**Medida de Respuesta**|• El empleado recibe la notificación de asignación en **menos de 5 segundos**<br>• El administrador recibe la notificación de bloqueo en **menos de 5 segundos**<br>• Las notificaciones aparecen sin necesidad de recargar la página<br>• El contador de notificaciones se actualiza automáticamente<br>• Las notificaciones incluyen información relevante y enlace a la tarea|
 
 ---
 
-## EC12 - Integridad de Datos
+## EC12 - Respaldo de Datos
 |Atributo|Descripción|
 |--------|-----------|
 |**Identificador**|EC12|
-|**Atributo de Calidad**|Confiabilidad (RN08)|
-|**Escenario**|Múltiples usuarios modifican información del sistema simultáneamente|
-|**Estímulo**|Dos usuarios intentan actualizar el estado de la misma tarea al mismo tiempo|
-|**Fuente del Estímulo**|Usuarios concurrentes trabajando en equipo|
-|**Entorno**|Sistema con múltiples usuarios activos, operaciones simultáneas|
-|**Artefacto**|Base de datos y lógica de negocio|
-|**Respuesta**|El sistema gestiona el conflicto de actualización concurrente|
-|**Medida de Respuesta**|• El sistema procesa ambas actualizaciones **sin pérdida de datos**<br>• Se registra correctamente el historial de cambios con timestamps<br>• No se producen inconsistencias en la base de datos<br>• El último cambio válido prevalece<br>• Los usuarios reciben confirmación de sus acciones|
+|**Atributo de Calidad**|Confiabilidad (RN10)|
+|**Escenario**|El sistema debe proteger la información de tareas y usuarios ante posibles pérdidas de datos|
+|**Estímulo**|Pasan 7 días de operación normal con creación, asignación y actualización de tareas|
+|**Fuente del Estímulo**|Sistema de respaldo automatizado|
+|**Entorno**|Operación normal, servidor funcionando 24/7|
+|**Artefacto**|Base de datos, sistema de respaldo y almacenamiento externo|
+|**Respuesta**|El sistema realiza copias de seguridad de forma automática|
+|**Medida de Respuesta**|• Se genera un respaldo completo de la base de datos **una vez por semana**<br>• Los respaldos se almacenan en ubicación diferente al servidor principal<br>• Se mantienen copias de los **últimos 7 días**<br>• Los respaldos pueden restaurarse exitosamente<br>• El proceso de respaldo no afecta el rendimiento del sistema|
+
+---
+
+## EC13 - Escalabilidad Básica
+|Atributo|Descripción|
+|--------|-----------|
+|**Identificador**|EC13|
+|**Atributo de Calidad**|Escalabilidad (RN11)|
+|**Escenario**|El uso del sistema crece durante 6 meses: de 50 a 100 usuarios (20 admin, 80 empleados) y de 200 a 500 tareas activas|
+|**Estímulo**|La cantidad de usuarios y tareas aumenta gradualmente por crecimiento de la organización|
+|**Fuente del Estímulo**|Adopción natural del sistema por más departamentos|
+|**Entorno**|Infraestructura actual del sistema sin modificaciones de hardware|
+|**Artefacto**|Arquitectura completa (aplicación, base de datos, servidor)|
+|**Respuesta**|El sistema continúa operando con el incremento de datos y usuarios|
+|**Medida de Respuesta**|• El sistema soporta hasta **100 usuarios** (20 admin, 80 empleados) sin cambios<br>• Puede gestionar hasta **500 tareas** activas sin degradación<br>• Los tiempos de respuesta se mantienen aceptables (< 5 segundos)<br>• Las consultas a la base de datos se ejecutan eficientemente<br>• Los reportes generan sin problemas con el volumen incrementado|
+
+---
+
+## EC14 - Auditoría de Acciones por Rol
+|Atributo|Descripción|
+|--------|-----------|
+|**Identificador**|EC14|
+|**Atributo de Calidad**|Seguridad y Trazabilidad (RN12)|
+|**Escenario**|Durante una jornada laboral, un administrador crea y asigna 5 tareas, y 3 empleados actualizan el estado de 10 tareas|
+|**Estímulo**|Múltiples usuarios realizan operaciones críticas en el sistema|
+|**Fuente del Estímulo**|Usuarios con roles Administrador y Empleado|
+|**Entorno**|Operación normal del sistema, múltiples usuarios activos|
+|**Artefacto**|Sistema de auditoría y logs de base de datos|
+|**Respuesta**|El sistema registra todas las acciones críticas en logs de auditoría|
+|**Medida de Respuesta**|• Se registra **cada acción crítica** con: usuario, rol, fecha, hora y detalles<br>• Los logs incluyen: creación de tareas, asignaciones, reasignaciones, cambios de estado, modificaciones de fecha<br>• Los registros son inmutables y no pueden ser modificados<br>• Un administrador puede consultar el historial completo de cualquier tarea<br>• Los logs se almacenan de forma segura y estructurada<br>• Se mantiene el historial por al menos 90 días|
 
 ---
